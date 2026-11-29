@@ -31,7 +31,7 @@ building and installing ``G4HepEm`` can be done by simple:
 
   1. Cloning the ``G4HepEm`` repository: ::
 
-      $ git clone https://github.com/mnovak42/g4hepem.git
+      $ git clone https://github.com/Geant4/g4hepem.git
       Cloning into 'g4hepem'...
       remote: Enumerating objects: 488, done.
       remote: Counting objects: 100% (488/488), done.

@@ -1,5 +1,5 @@
-![GitHub Workflow Status](https://img.shields.io/github/actions/workflow/status/mnovak42/g4hepem/cpu_build.yml?branch=master&label=Tests%20%28CI%29&logo=github&logoColor=white&style=plastic)
-![Read the Docs](https://img.shields.io/readthedocs/g4hepem?label=%20Building%20docs&logo=read%20the%20docs&logoColor=white&style=plastic)
+[![GitHub Workflow Status](https://img.shields.io/github/actions/workflow/status/Geant4/g4hepem/cpu_build.yml?branch=master&label=Tests%20%28CI%29&logo=github&logoColor=white&style=plastic)](https://github.com/Geant4/g4hepem/actions/workflows/cpu_build.yml)
+[![Read the Docs](https://img.shields.io/readthedocs/g4hepem?label=%20Building%20docs&logo=read%20the%20docs&logoColor=white&style=plastic)](https://g4hepem.readthedocs.io/en/latest/)
 
 <p align="center">  
   <a href="https://g4hepem.readthedocs.io/en/latest/">
@@ -36,7 +36,7 @@ All details can be found in the **[documentation](https://g4hepem.readthedocs.io
 
 ``G4HepEm`` is one of the ongoing developments, carried out within the EM physics working group of the ``Geant4`` collaboration. It **has been made available in order to facilitate and catalyse correlated R&D activities by providing and sharing the related expertise and specific knowledge**. Therefore, ``G4HepEm`` is tightly connected to and depends on the ``Geant4`` simulation toolkit.
 
-The only requirement of ``G4HepEm`` is a recent ``Geant4`` version to be available on the system. The recommended version, ``Geant4-11.0.p04`` (or newer) is available at the corresponding **[Geant4 Download](https://geant4.web.cern.ch/support/download)** area. All information regarding the **[Prerequisites of Geant4](https://geant4-userdoc.web.cern.ch/UsersGuides/InstallationGuide/html/gettingstarted.html)** as well as the detailed **[Geant4 Installation Instructions](https://geant4-userdoc.web.cern.ch/UsersGuides/InstallationGuide/html/installguide.html)**  can be found in the related sections of the **[Geant4 Installation Guide](https://geant4-userdoc.web.cern.ch/UsersGuides/InstallationGuide/html/index.html)**. 
+The only requirement of ``G4HepEm`` is a recent ``Geant4`` version to be available on the system. The recommended version, ``Geant4-11.0.p04`` (or newer) is available at the corresponding **[Geant4 Download](https://geant4.web.cern.ch/support/download)** area. All information regarding the **[Prerequisites of Geant4](https://geant4-userdoc.web.cern.ch/UsersGuides/InstallationGuide/html/gettingstarted.html)** as well as the detailed **[Geant4 Installation Instructions](https://geant4-userdoc.web.cern.ch/UsersGuides/InstallationGuide/html/installguide.html)**  can be found in the related sections of the **[Geant4 Installation Guide](https://geant4-userdoc.web.cern.ch/UsersGuides/InstallationGuide/html/index.html)**.
 
 
 ## Quick start
@@ -45,7 +45,7 @@ More detailed instructions can be found in the **[Build and Install](https://g4h
 
 It is assumed in the followings, that the required version of the ``Geant4`` toolkit is installed on the system and the corresponding ``Geant4Config.cmake`` ``CMake`` configuration file is located under the ``G4_INSTALL`` directory. Then building and installing ``G4HepEm`` (under the ``G4HepEm_INSTALL`` directory) can be done by simple:
 
-    $ git clone https://github.com/mnovak42/g4hepem.git    
+    $ git clone https://github.com/Geant4/g4hepem.git    
     $ cd g4hepem/
     $ mkdir build
     $ cd build/
@@ -67,3 +67,7 @@ After building and installing G4HepEm under the `G4HepEm_INSTALL` directory, the
 Execute the application as `./TestEm3 --help` for more information and see the `g4hepem/apps/examples/TestEm3/ATLASbar.mac` example input macro file for more details.
 
 </details>
+
+## Project history
+
+G4HepEm was originally developed at `github.com/mnovak42/g4hepem` and moved to the `Geant4` GitHub organisation on 2026-11-29. Commit history, issues and pull requests were preserved in the transfer.
