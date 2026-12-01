@@ -1,0 +1,33 @@
+cff-version: 1.2.0
+message: "If you use G4HepEm in your work, please cite the paper listed under preferred-citation."
+title: "G4HepEm"
+type: software
+authors:
+  - family-names: "Novák"
+    given-names: "Mihály"
+    affiliation: "European Organization for Nuclear Research (CERN)"
+  - family-names: "Hahnfeld"
+    given-names: "Jonas"
+    affiliation: "European Organization for Nuclear Research (CERN)"
+  - family-names: "Morgan"
+    given-names: "Ben"
+    affiliation: "University of Warwick"
+repository-code: "https://github.com/Geant4/g4hepem"
+url: "https://g4hepem.readthedocs.io/en/latest/"
+preferred-citation:
+  type: generic
+  title: "G4HepEm: A Geant4 Extension for Efficient Electromagnetic Shower Simulation in High-Energy Physics"
+  authors:
+    - family-names: "Novák"
+      given-names: "Mihály"
+      affiliation: "European Organization for Nuclear Research (CERN)"
+    - family-names: "Hahnfeld"
+      given-names: "Jonas"
+      affiliation: "European Organization for Nuclear Research (CERN)"
+    - family-names: "Morgan"
+      given-names: "Ben"
+      affiliation: "University of Warwick"
+  year: 2026
+  month: 11
+  doi: "10.48550/arXiv.2611.39772"
+  url: "https://arxiv.org/abs/2611.39772"

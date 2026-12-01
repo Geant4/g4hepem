@@ -1,5 +1,6 @@
 [![GitHub Workflow Status](https://img.shields.io/github/actions/workflow/status/Geant4/g4hepem/cpu_build.yml?branch=master&label=Tests%20%28CI%29&logo=github&logoColor=white&style=plastic)](https://github.com/Geant4/g4hepem/actions/workflows/cpu_build.yml)
 [![Read the Docs](https://img.shields.io/readthedocs/g4hepem?label=%20Building%20docs&logo=read%20the%20docs&logoColor=white&style=plastic)](https://g4hepem.readthedocs.io/en/latest/)
+[![arXiv](https://img.shields.io/badge/arXiv-2611.39772-b31b1b?logo=arxiv&logoColor=white&style=plastic)](https://arxiv.org/abs/2611.39772)
 
 <p align="center">  
   <a href="https://g4hepem.readthedocs.io/en/latest/">
@@ -67,6 +68,24 @@ After building and installing G4HepEm under the `G4HepEm_INSTALL` directory, the
 Execute the application as `./TestEm3 --help` for more information and see the `g4hepem/apps/examples/TestEm3/ATLASbar.mac` example input macro file for more details.
 
 </details>
+
+## Citation
+
+If you use ``G4HepEm`` in your work, please cite the ``G4HepEm`` paper:
+
+> M. Novák, J. Hahnfeld and B. Morgan, *G4HepEm: A Geant4 Extension for Efficient Electromagnetic Shower Simulation in High-Energy Physics*, [arXiv:2611.39772](https://arxiv.org/abs/2611.39772) (2026).
+
+or, in BibTeX:
+
+```bibtex
+@misc{Novak_G4HepEm_A_Geant4_2026,
+  author = {Nov{\'a}k, Mih{\'a}ly and Hahnfeld, Jonas and Morgan, Ben},
+  doi = {10.48550/arXiv.2611.39772},
+  title = {{G4HepEm: A Geant4 Extension for Efficient Electromagnetic Shower Simulation in High-Energy Physics}},
+  url = {https://arxiv.org/abs/2611.39772},
+  year = {2026}
+}
+```
 
 ## Project history
 
