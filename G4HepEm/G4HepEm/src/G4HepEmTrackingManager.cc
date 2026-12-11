@@ -312,6 +312,8 @@ bool G4HepEmTrackingManager::TrackElectron(G4Track *aTrack) {
   step.InitializeStep(aTrack);
   aTrack->SetStep(&step);
 
+  G4VTrajectory *theTrajectory = nullptr;
+
   // Start of tracking: set vertex information and inform user and processes.
   if (aTrack->GetCurrentStepNumber() == 0) {
     // Set vertex information: in normal tracking this is done in
@@ -322,17 +324,27 @@ bool G4HepEmTrackingManager::TrackElectron(G4Track *aTrack) {
     aTrack->SetVertexKineticEnergy(aTrack->GetKineticEnergy());
     aTrack->SetLogicalVolumeAtVertex(aTrack->GetVolume()->GetLogicalVolume());
 
+#ifdef G4_STORE_TRAJECTORY
+    // Reset the trajectory that G4TrackingManager still holds from the previous
+    // track.
+    G4TrackingManager *trMgr = evtMgr->GetTrackingManager();
+    trMgr->SetTrajectory(nullptr);
+#endif
+
     // Inform user and processes.
     if(userTrackingAction) {
       userTrackingAction->PreUserTrackingAction(aTrack);
     }
-  }
 
-  // Store the trajectory only if the user requested in the G4TrackingManager
-  // and set their own trajectory object (usually in the PreUserTrackingAction).
-  G4TrackingManager* trMgr = evtMgr->GetTrackingManager();
-  G4VTrajectory* theTrajectory = trMgr->GetStoreTrajectory() == 0
-                                 ? nullptr : trMgr->GimmeTrajectory();
+#ifdef G4_STORE_TRAJECTORY
+    // Store the trajectory only if the user requested that in the normal
+    // G4TrackingManager *and* set their own trajectory object in the
+    // PreUserTrackingAction.
+    if (trMgr->GetStoreTrajectory() != 0) {
+      theTrajectory = trMgr->GimmeTrajectory();
+    }
+#endif
+  }
 
   // === StartTracking ===
   G4HepEmTLData *theTLData = fRunManager->GetTheTLData();
@@ -810,6 +822,9 @@ bool G4HepEmTrackingManager::TrackElectron(G4Track *aTrack) {
   // Delete the trajectory object (if the user set any)
   if (theTrajectory != nullptr) {
     delete theTrajectory;
+#ifdef G4_STORE_TRAJECTORY
+    evtMgr->GetTrackingManager()->SetTrajectory(nullptr);
+#endif
   }
 
   evtMgr->StackTracks(&secondaries);
@@ -883,6 +898,8 @@ bool G4HepEmTrackingManager::TrackGamma(G4Track *aTrack) {
   step.InitializeStep(aTrack);
   aTrack->SetStep(&step);
 
+  G4VTrajectory *theTrajectory = nullptr;
+
   // Start of tracking: set vertex information and inform user and processes.
   if (aTrack->GetCurrentStepNumber() == 0) {
     // Set vertex information: in normal tracking this is done in
@@ -893,17 +910,26 @@ bool G4HepEmTrackingManager::TrackGamma(G4Track *aTrack) {
     aTrack->SetVertexKineticEnergy(aTrack->GetKineticEnergy());
     aTrack->SetLogicalVolumeAtVertex(aTrack->GetVolume()->GetLogicalVolume());
 
+#ifdef G4_STORE_TRAJECTORY
+    // G4TrackingManager still holds the trajectory from the previous track.
+    G4TrackingManager *trMgr = evtMgr->GetTrackingManager();
+    trMgr->SetTrajectory(nullptr);
+#endif
+
     // Inform user and processes.
     if(userTrackingAction) {
       userTrackingAction->PreUserTrackingAction(aTrack);
     }
-  }
 
-  // Store the trajectory only if the user requested to store the trajectory in
-  // the normal G4TrackingManager by setting their own trajectory object.
-  // (usually in the PreUserTrackingAction)
-  G4VTrajectory* theTrajectory = evtMgr->GetTrackingManager()->GetStoreTrajectory() == 0
-                                 ? nullptr : evtMgr->GetTrackingManager()->GimmeTrajectory();
+#ifdef G4_STORE_TRAJECTORY
+    // Store the trajectory only if the user requested that in the normal
+    // G4TrackingManager *and* set their own trajectory object in the
+    // PreUserTrackingAction.
+    if (trMgr->GetStoreTrajectory() != 0) {
+      theTrajectory = trMgr->GimmeTrajectory();
+    }
+#endif
+  }
 
   // === StartTracking ===
   G4HepEmTLData* theTLData = fRunManager->GetTheTLData();
@@ -1187,6 +1213,9 @@ bool G4HepEmTrackingManager::TrackGamma(G4Track *aTrack) {
   // Delete the trajectory object if the user set any
   if (theTrajectory != nullptr) {
     delete theTrajectory;
+#ifdef G4_STORE_TRAJECTORY
+    evtMgr->GetTrackingManager()->SetTrajectory(nullptr);
+#endif
   }
 
   evtMgr->StackTracks(&secondaries);
